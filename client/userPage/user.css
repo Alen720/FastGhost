@@ -1,0 +1,484 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #05051a;
+    color: white;
+}
+
+.topbar {
+    height: 70px;
+    background: #0d0d2b;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    position: relative;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #9b4dff;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav a {
+    color: white;
+    text-decoration: none;
+}
+
+.logout {
+    background: #ff4d73;
+    display: flex;
+    align-items: center;
+    border: none;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 10px;
+    margin-top: 0;
+    cursor: pointer;
+}
+
+.profile-container {
+    width: 800px;
+    margin: 50px auto;
+}
+
+.profile-card {
+    background: #161633;
+    border-radius: 25px;
+    padding: 40px;
+    text-align: center;
+    box-shadow: 0 0 40px rgba(0,0,0,0.4);
+}
+
+.avatar {
+    width: 120px;
+    height: 120px;
+    margin: auto;
+    margin-bottom: 20px;
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #9b4dff;
+}
+
+input,
+textarea {
+    width: 100%;
+    margin-top: 15px;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    background: #24244f;
+    color: white;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+textarea {
+    resize: none;
+    height: 100px;
+}
+
+button {
+    margin-top: 15px;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 12px;
+    background: #7c4dff;
+    color: white;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #9b4dff;
+}
+
+.posts-section {
+    margin-top: 40px;
+}
+
+.posts-section h3 {
+    margin-bottom: 20px;
+}
+
+.post {
+    background: rgba(255, 255, 255, 0.04);
+    padding: 16px;
+    border-radius: 14px;
+    margin-bottom: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    transition: 0.2s;
+}
+
+.post:hover {
+    transform: translateY(-2px);
+}
+
+.post-title {
+    color: #b06cff;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.post-body {
+    color: white;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.post-image {
+    width: 100%;
+    height: 300px;
+    display: block;
+    margin: 12px auto 0 auto;
+    border-radius: 14px;
+    object-fit: cover;
+}
+
+.edit-profile-btn {
+    margin-top: 25px;
+    background: linear-gradient(45deg, #7c4dff, #9b4dff);
+}
+
+.profile-bio {
+    margin-top: 15px;
+    color: #bdbddd;
+    line-height: 1.5;
+}
+
+.edit-avatar-preview {
+    width: 110px;
+    height: 110px;
+    margin: auto;
+    margin-bottom: 20px;
+}
+
+.edit-avatar-preview img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #9b4dff;
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.65);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+
+.hidden {
+    display: none;
+}
+
+.modal-content {
+    width: 450px;
+    background: #161633;
+    padding: 30px;
+    border-radius: 24px;
+    box-shadow: 0 0 40px rgba(0,0,0,0.5);
+    animation: modalShow 0.2s ease;
+}
+
+.modal-content h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.modal-actions button {
+    flex: 1;
+}
+
+@keyframes modalShow {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.profile-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.profile-link {
+    background: #24244f;
+    color: #b48cff;
+    padding: 6px 14px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+.profile-link:hover {
+    background: #7c4dff;
+    color: white;
+}
+
+.burger {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 28px;
+    height: 20px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    margin: 0;
+    gap: 5px;
+}
+
+.burger span {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background: white;
+    border-radius: 3px;
+}
+
+.burger:hover {
+    background: none;
+    opacity: 0.8;
+}
+
+.follow-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+#followersCount {
+    opacity: 0.7;
+    font-size: 14px;
+}
+
+#followBtn {
+    background: linear-gradient(90deg, #6a5af9, #b07bff);
+    border: none;
+    padding: 10px 24px;
+    border-radius: 12px;
+    color: white;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.2s;
+    margin-top: 0;
+}
+
+#followBtn:hover {
+    opacity: 0.85;
+}
+
+.post-footer {
+    margin-top: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.like-btn {
+    background: #24244f;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 12px;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.like-btn:hover {
+    background: #ff4d73;
+}
+
+.comment-btn {
+    background: #1e1e4f;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 12px;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.comment-btn:hover {
+    background: #6a5af9;
+}
+
+.modal-comments {
+    width: 460px;
+    max-height: 80vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.comments-list {
+    flex: 1;
+    overflow-y: auto;
+    max-height: 320px;
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-right: 4px;
+}
+
+.comments-list::-webkit-scrollbar {
+    width: 4px;
+}
+
+.comments-list::-webkit-scrollbar-thumb {
+    background: rgba(168, 85, 247, 0.4);
+    border-radius: 4px;
+}
+
+.comment-item {
+    background: #2a2b3d;
+    border-radius: 10px;
+    padding: 10px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.comment-author {
+    font-size: 12px;
+    color: #b48cff;
+    font-weight: 600;
+}
+
+.comment-body {
+    font-size: 14px;
+    color: white;
+    line-height: 1.4;
+}
+
+.no-comments {
+    text-align: center;
+    opacity: 0.5;
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+.modal-content input,
+.modal-content textarea {
+    width: 100%;
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    background: #2a2b3d;
+    color: white;
+}
+
+.modal-content textarea {
+    min-height: 100px;
+    resize: none;
+}
+
+.post-btn {
+    background: linear-gradient(90deg, #6a5af9, #b07bff);
+    color: white;
+}
+
+.cancel-btn {
+    background: #2a2b3d;
+    color: #aaa;
+}
+
+@media (max-width: 768px) {
+    .topbar {
+        padding: 12px 15px;
+        position: relative;
+    }
+
+    .burger {
+        display: flex;
+    }
+
+    .nav {
+        display: none;
+        position: fixed;
+        top: 70px;
+        right: 0;
+        background: #0f1020;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        flex-direction: column;
+        padding: 15px 20px;
+        gap: 15px;
+        width: 200px;
+        border-radius: 0 0 0 16px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        z-index: 9999;
+    }
+
+    .nav.open {
+        display: flex;
+    }
+
+    .profile-container {
+        width: 100%;
+        margin: 20px auto;
+        padding: 0 12px;
+        box-sizing: border-box;
+    }
+
+    .profile-card {
+        padding: 20px;
+    }
+
+    .modal-content {
+        width: 92vw;
+        padding: 20px;
+    }
+
+    .post-image {
+        height: 220px;
+    }
+
+    .follow-section {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .modal-comments {
+        width: 92vw;
+    }
+
+    .post-footer {
+        flex-wrap: wrap;
+    }
+}

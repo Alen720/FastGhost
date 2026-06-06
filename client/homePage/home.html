@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fast Ghost</title>
+    <link rel="icon" href="../favicon.ico">
+    <link rel="stylesheet" href="./home.css">
+    <script src="./home.js" defer></script>
+</head>
+<body>
+  <!-- NAV -->
+  <header class="topbar">
+    <div class="logo">Fast <span>Ghost</span></div>
+
+    <nav class="nav" id="mainNav">
+      <a href="./home.html">Home</a>
+      <a href="../profilePage/profile.html">Profile</a>
+      <button type="button" class="logout" onclick="logout()">Logout</button>
+    </nav>
+
+    <button type="button" class="burger" id="burgerBtn" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+  </header>
+
+  <!-- MAIN LAYOUT -->
+  <div class="layout">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+      <div class="card">
+        <h3>Trending</h3>
+        <p>#fastghost</p>
+        <p>#devlife</p>
+        <p>#fastapi</p>
+      </div>
+
+      <div class="card">
+        <h3>Stats</h3>
+        <p>Posts: <span id="postCount">0</span></p>
+        <p>Users: 1</p>
+      </div>
+    </aside>
+
+    <!-- CENTER FEED -->
+    <main class="feed">
+      <div id="feed"></div>
+    </main>
+
+    <!-- RIGHT SIDEBAR -->
+    <aside class="sidebar right">
+
+      <div class="card">
+        <h3>You</h3>
+        <p id="username">User</p>
+      </div>
+
+      <div class="card">
+        <h3>Quick Actions</h3>
+        <button type="button" class="mini-btn" onclick="openPostModal()">New Post</button>
+        <button type="button" class="mini-btn" onclick="window.location.href='../profilePage/profile.html'">Edit Profile</button>
+      </div>
+
+      <div class="card">
+        <h3>Status</h3>
+        <p>Online</p>
+      </div>
+
+    </aside>
+
+  </div>
+
+  <!-- POST MODAL -->
+  <div id="postModal" class="modal hidden">
+    <div class="modal-content">
+
+      <h2>Express Your Thoughts</h2>
+
+      <input type="file" id="postImage">
+      <input id="title" placeholder="Title" />
+      <textarea id="body" placeholder="What's happening?"></textarea>
+
+      <div class="modal-actions">
+        <button type="button" class="post-btn" onclick="createPost()">Post</button>
+        <button type="button" class="cancel-btn" onclick="closePostModal()">Cancel</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- COMMENTS MODAL -->
+  <div id="commentsModal" class="modal hidden">
+    <div class="modal-content modal-comments">
+
+      <h2>Comments</h2>
+
+      <div id="commentsList" class="comments-list"></div>
+
+      <textarea id="commentInput" placeholder="Write a comment..."></textarea>
+
+      <div class="modal-actions">
+        <button type="button" class="post-btn" onclick="submitComment()">Send</button>
+        <button type="button" class="cancel-btn" onclick="closeCommentsModal()">Close</button>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>

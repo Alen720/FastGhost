@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile</title>
+    <link rel="icon" href="../favicon.ico">
+    <link rel="stylesheet" href="./user.css">
+    <script src="./user.js" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <div class="logo">Fast <span>Ghost</span></div>
+        <nav class="nav" id="mainNav">
+            <a href="../homePage/home.html">Home</a>
+            <a href="../profilePage/profile.html">Profile</a>
+            <button class="logout" onclick="logout()">Logout</button>
+        </nav>
+        <button type="button" class="burger" id="burgerBtn" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </header>
+
+    <div class="profile-container">
+
+        <div class="profile-card">
+
+            <div class="avatar">
+                <img id="avatarImg" src="http://127.0.0.1:8000/static/avatars/default.png">
+            </div>
+
+            <hr>
+
+            <h2 id="profileName">Username</h2>
+            <p>ID: <span id="profileId"></span></p>
+            <p id="profileBio" class="profile-bio">No bio yet</p>
+
+            <hr>
+
+            <div class="follow-section">
+                <span id="followersCount">0 followers</span>
+                <button type="button" id="followBtn" onclick="toggleFollow()">Follow</button>
+            </div>
+
+            <div id="profileLinks" class="profile-links"></div>
+
+        </div>
+
+        <div class="posts-section">
+            <h3>Posts</h3>
+            <div id="userPosts"></div>
+        </div>
+
+    </div>
+
+    <!-- COMMENTS MODAL -->
+    <div id="commentsModal" class="modal hidden">
+        <div class="modal-content modal-comments">
+
+            <h2>Comments</h2>
+
+            <div id="commentsList" class="comments-list"></div>
+
+            <textarea id="commentInput" placeholder="Write a comment..."></textarea>
+
+            <div class="modal-actions">
+                <button type="button" class="post-btn" onclick="submitComment()">Send</button>
+                <button type="button" class="cancel-btn" onclick="closeCommentsModal()">Close</button>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

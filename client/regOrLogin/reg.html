@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <link rel="icon" href="../favicon.ico">
+    <link rel="stylesheet" href="../style.css">
+    <script src="/config.js"></script>
+    <script src="https://www.google.com/recaptcha/api.js?onload=renderCaptcha&render=explicit" async defer></script>
+    <script src="reg.js" defer></script>
+</head>
+<body class="auth">
+    <div class="container">
+
+        <h1>Register</h1>
+
+        <input id="name" placeholder="Name">
+        <div class="password-wrapper">
+            <input id="password" type="password" placeholder="Password">
+            <button type="button" class="eye-btn" onclick="togglePassword()">👁</button>
+        </div>
+
+        <div id="recaptcha-container"></div>
+
+        <button onclick="register()">Create account</button>
+
+        <p id="msg" style="color: #ff4d6d; font-size: 14px; margin-top: 5px;"></p>
+
+        <div class="switch">
+            Already have account?
+            <a href="login.html">Login</a>
+        </div>
+
+    </div>
+
+    <script>
+        function renderCaptcha() {
+            grecaptcha.render('recaptcha-container', {
+                sitekey: ENV.RECAPTCHA_SITE_KEY
+            });
+        }
+    </script>
+</body>
+</html>

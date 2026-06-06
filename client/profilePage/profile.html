@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile</title>
+    <link rel="icon" href="../favicon.ico">
+    <link rel="stylesheet" href="./profile.css">
+    <script src="./profile.js" defer></script>
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="logo">Fast <span>Ghost</span></div>
+        <nav class="nav" id="mainNav">
+            <a href="../homePage/home.html">Home</a>
+            <a href="./profile.html">Profile</a>
+            <button class="logout" onclick="logout()">Logout</button>
+        </nav>
+        <button type="button" class="burger" id="burgerBtn" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </header>
+
+    <div class="profile-container">
+
+        <div class="profile-card">
+
+            <div class="avatar">
+                <img id="avatarImg" src="http://127.0.0.1:8000/static/avatars/default.png">
+            </div>
+
+            <hr>
+
+            <h2 id="profileName">Username</h2>
+
+            <p>ID: <span id="profileId"></span></p>
+
+            <p id="profileBio" class="profile-bio">No bio yet</p>
+
+            <hr>
+
+            <p id="followersCount" style="margin-top: 10px; opacity: 0.7; font-size: 14px;">0 followers</p>
+
+            <!-- ССЫЛКИ -->
+            <div id="profileLinks" class="profile-links"></div>
+
+            <hr>
+
+            <button class="edit-profile-btn" onclick="openEditModal()">
+                Edit Profile
+            </button>
+
+        </div>
+
+        <div class="posts-section">
+            <h3>Your Posts</h3>
+            <div id="userPosts"></div>
+        </div>
+
+    </div>
+
+    <!-- MODAL -->
+    <div id="editModal" class="modal hidden">
+        <div class="modal-content">
+
+            <h2>Edit Profile</h2>
+
+            <div class="edit-avatar-preview">
+                <img id="previewAvatar" src="http://127.0.0.1:8000/static/avatars/default.png">
+            </div>
+
+            <input type="file" id="avatarInput">
+            <input id="newName" placeholder="New name">
+            <textarea id="bio" placeholder="Bio..."></textarea>
+
+            <!-- ПОЛЕ ДЛЯ ССЫЛОК -->
+            <input
+                id="linksInput"
+                placeholder="Ссылки через запятую: https://tiktok.com, https://instagram.com"
+            >
+
+            <div class="modal-actions">
+                <button type="button" onclick="saveProfile()">Save</button>
+                <button type="button" onclick="closeEditModal()">Cancel</button>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
