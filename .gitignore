@@ -5,7 +5,6 @@ server/__pycache__/
 server/*.pyc
 **/__pycache__/
 **/*.pyc
-DATABASE_URL=postgresql://postgres:popijopisukablyat@localhost:5432/fast_ghost
 
 # OS
 .DS_Store
