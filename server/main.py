@@ -30,10 +30,6 @@ app = FastAPI()
 load_dotenv()
 RECAPTCHA_SECRET = os.getenv("RECAPTCHA_SECRET")
 
-limiter = Limiter(key_func=get_remote_address) # get_remote_address означает что ограничения считаются по IP адресу. То есть каждый IP имеет свой счётчик запросов.
-app.state.limiter = limiter #подключаем лимитер к приложению FastAPI чтобы он знал о нём.
-app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler) #говорим FastAPI что когда лимит превышен нужно вернуть ошибку 429, а не крашнуться. (_rate_limit_exceeded_handler это готовый обработчик из slowapi который автоматически формирует правильный ответ.)
-
 # создание БД
 Base.metadata.create_all(bind=engine)
 
