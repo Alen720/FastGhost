@@ -1,8 +1,12 @@
+import os
+from dotenv import load_dotenv
 from sqlalchemy import create_engine
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker
 
-SQL_DB_URL = "postgresql://postgres:Mw_l1ne7208282@localhost:5432/fast_ghost"
+load_dotenv()
+
+SQL_DB_URL = os.getenv("DATABASE_URL")
 
 engine = create_engine(SQL_DB_URL)
 
